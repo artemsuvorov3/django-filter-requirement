@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 import sys
 from django.conf import settings
-from django.core.management import call_command
+from django.core.management import execute_from_command_line
 
 if not settings.configured:
     settings.configure(
@@ -13,16 +13,20 @@ if not settings.configured:
         },
         INSTALLED_APPS=(
             'django_filters',
-            'django_filters.tests',
+            'test_django_filters',
         ),
         ROOT_URLCONF=None,
         USE_TZ=True,
-        SECRET_KEY='foobar'
+        SECRET_KEY='foobar',
+        TEST_RUNNER='discover_runner.DiscoverRunner',
+        TEST_DISCOVER_PATTERN="*_tests.py"
     )
 
 
 def runtests():
-    call_command('test', *sys.argv[1:], verbosity=2)
+    argv = sys.argv[:1] + ['test'] + sys.argv[1:]
+    execute_from_command_line(argv)
+
 
 if __name__ == '__main__':
     runtests()
